@@ -1,5 +1,26 @@
 <?= $this->extend('layouts/site') ?>
 
+<?= $this->section('head') ?>
+<link rel="canonical" href="https://teknikwow.github.io/post/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= esc($company['company_name']) ?>">
+<meta property="og:title" content="<?= esc($title) ?>">
+<meta property="og:description" content="<?= esc($company['hero_description']) ?>">
+<meta property="og:url" content="https://teknikwow.github.io/post/">
+<?php
+$organizationSchema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'Organization',
+    'name'        => $company['company_name'],
+    'url'         => 'https://teknikwow.github.io/post/',
+    'email'       => $company['email'],
+    'telephone'   => $company['phone'],
+    'description' => $company['hero_description'],
+];
+?>
+<script type="application/ld+json"><?= json_encode($organizationSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+<?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 <section class="hero" id="top">
     <div class="container hero-grid">
