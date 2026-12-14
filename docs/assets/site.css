@@ -93,6 +93,14 @@ a { color: inherit; text-decoration: none; }
 .process-list strong { color: var(--ink); font-size: 11px; }
 .button-outline { border-color: #9ba69c; color: var(--ink); background: transparent; }
 .button-outline:hover { background: #dfe4d2; }
+.invoice-lookup { background: #e8e9df; }
+.invoice-lookup-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; }
+.invoice-lookup h2 { margin: 0; color: var(--ink); font: 700 42px/1.12 var(--font-display); letter-spacing: -2px; }
+.invoice-lookup h2 span { color: #738242; }
+.invoice-lookup-grid > div > p { max-width: 470px; color: #65716a; font-size: 12px; line-height: 1.8; }
+.invoice-lookup-card { display: grid; gap: 16px; padding: 28px; border: 1px solid #dfe3d8; background: var(--white); }
+.invoice-lookup-card p { margin: 0; }
+.contact-app-link { margin: 0 0 12px; }
 .contact { position: relative; overflow: hidden; color: #fff; background: var(--night); }
 .contact::after { position: absolute; content: ""; width: 500px; height: 500px; right: -210px; bottom: -290px; border: 1px solid rgba(215,243,106,.15); border-radius: 50%; box-shadow: 0 0 0 40px rgba(215,243,106,.025),0 0 0 80px rgba(215,243,106,.02); }
 .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .85fr 1fr; gap: 13%; align-items: center; }
@@ -117,6 +125,8 @@ a { color: inherit; text-decoration: none; }
 .footer-top { color: #c8d1cb; font-size: 10px; }
 .footer-bottom { display: flex; justify-content: space-between; padding: 20px 0; color: #829087; font-size: 9px; }
 .footer-bottom a { color: #b4c0b8; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a:last-child { color: var(--lime); }
 
 @media (max-width: 950px) {
     .container { width: min(100% - 44px, 760px); }
@@ -171,6 +181,8 @@ a { color: inherit; text-decoration: none; }
     .service-card p { font-size: 10px; }
     .service-icon { margin: 27px 0 18px; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+    .invoice-lookup-grid { grid-template-columns: 1fr; gap: 22px; }
+    .invoice-lookup h2 { font-size: 36px; }
     .about-visual { height: 350px; margin-right: 12px; }
     .about-copy h2 { margin-bottom: 16px; }
     .about-lead { font-size: 11px; }
@@ -180,4 +192,5 @@ a { color: inherit; text-decoration: none; }
     .footer-main { align-items: flex-start; flex-direction: column; padding: 26px 0; }
     .footer-main > p { margin: 0; }
     .footer-bottom { gap: 12px; font-size: 8px; }
+    .footer-links { gap: 12px; }
 }
