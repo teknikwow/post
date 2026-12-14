@@ -4,8 +4,6 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /
-    domains:
-      - teknikwow.net
     envVars:
       - key: CI_ENVIRONMENT
         value: production
@@ -26,7 +24,7 @@ services:
       - key: DB_SSLMODE
         value: require
       - key: APP_BASE_URL
-        value: https://teknikwow.net
+        value: https://teknikwow.onrender.com
       - key: ADMIN_INITIAL_EMAIL
         value: teknisinternet@gmail.com
       - key: ADMIN_INITIAL_PASSWORD

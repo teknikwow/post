@@ -71,7 +71,7 @@ Buat dan tunggu persetujuan template Utility bernama `new_consultation_alert` (a
 
 ## Deployment Render Free + Supabase
 
-Konfigurasi [Dockerfile](./Dockerfile) dan [render.yaml](./render.yaml) menyiapkan CI4 pada Render dengan PostgreSQL Supabase dan domain utama `https://teknikwow.net`. Hubungkan repo pada Render melalui **Blueprint**; jangan memasukkan password database atau sandi admin ke file konfigurasi. Domain harus sudah terdaftar dan dapat dikelola: tambahkan record DNS yang ditampilkan Render pada pengaturan domain, lalu tunggu verifikasi DNS dan penerbitan sertifikat HTTPS. `APP_BASE_URL` harus tetap `https://teknikwow.net` untuk deployment publik; gunakan URL Codespaces hanya sebagai `APP_BASE_URL` sementara saat menjalankan preview di Codespaces.
+Konfigurasi [Dockerfile](./Dockerfile) dan [render.yaml](./render.yaml) menyiapkan CI4 pada Render dengan PostgreSQL Supabase. Hubungkan repo pada Render melalui **Blueprint**; layanan Free akan memakai subdomain Render `https://teknikwow.onrender.com` tanpa perlu membeli domain atau mengatur DNS. Jangan memasukkan password database atau sandi admin ke file konfigurasi. `APP_BASE_URL` harus tetap `https://teknikwow.onrender.com` untuk deployment publik; gunakan URL Codespaces hanya sebagai `APP_BASE_URL` sementara saat menjalankan preview di Codespaces.
 
 Dump `teknik-database-backup.sql` yang tersedia adalah MySQL, sehingga tidak dapat diimpor langsung ke PostgreSQL/Supabase. Migrasikan skema dan data ke PostgreSQL terlebih dahulu sebelum memakai database tersebut untuk deployment; menjalankan migration aplikasi hanya membuat skema baru dan tidak memindahkan data dari dump. Jika backup berisi akun admin, seeder tidak mengganti password akun yang sudah ada; reset password admin setelah import dan sebelum membuka URL publik.
 
@@ -83,7 +83,7 @@ Isi environment variables yang diminta saat membuat service:
 - `DB_PORT`: `5432`; `DB_DATABASE`: `postgres`; `DB_USERNAME`: username pooler dari Supabase.
 - `DB_PASSWORD`: password database Supabase, masukkan hanya sebagai secret di dashboard Render.
 - `DB_DRIVER`: `Postgre`; `DB_SCHEMA`: `public`; `DB_SSLMODE`: `require`.
-- `APP_BASE_URL`: `https://teknikwow.net` untuk deployment publik.
+- `APP_BASE_URL`: `https://teknikwow.onrender.com` untuk deployment publik.
 - `ADMIN_INITIAL_EMAIL` dan `ADMIN_INITIAL_PASSWORD`: kredensial admin pertama, isi password kuat sebagai secret. Akun dibuat otomatis saat startup hanya jika tabel pengguna admin masih kosong.
 
 Container menjalankan migrasi dan seeder admin sebelum Apache mulai. File upload aplikasi saat ini berada di filesystem lokal, sedangkan filesystem Render Free bersifat sementara; foto yang diunggah dapat hilang saat restart atau deploy. Pindahkan upload ke object storage persisten sebelum mengandalkannya untuk data penting. Render Free juga tidur saat tidak aktif dan memiliki batas kuota; Supabase Free memiliki batas database/storage serta dapat dijeda setelah tidak aktif. Kombinasi ini cocok untuk demo, bukan layanan dengan uptime terjamin.
