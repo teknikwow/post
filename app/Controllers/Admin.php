@@ -760,10 +760,15 @@ class Admin extends BaseController
             return redirect()->to('/admin/password')->with('error', 'Kata sandi saat ini tidak sesuai.');
         }
 
-        $admins->update($admin['id'], [
+        if (! $admins->update($admin['id'], [
             'password_hash'        => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
             'must_change_password' => 0,
-        ]);
+        ])) {
+            log_message('error', 'Failed to update password for admin ID {id}.', ['id' => $admin['id']]);
+
+            return redirect()->to('/admin/password')->with('error', 'Kata sandi gagal disimpan. Silakan coba lagi.');
+        }
+
         session()->set('admin_must_change_password', false);
 
         return redirect()->to('/admin')->with('success', 'Kata sandi berhasil diperbarui.');

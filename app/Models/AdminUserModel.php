@@ -11,4 +11,13 @@ class AdminUserModel extends Model
     protected $allowedFields = ['name', 'email', 'phone', 'password_hash', 'must_change_password'];
     protected $returnType    = 'array';
     protected $useTimestamps = true;
+
+    public static function requiresPasswordChange(mixed $value): bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        return in_array(strtolower(trim((string) $value)), ['1', 't', 'true', 'yes', 'on'], true);
+    }
 }

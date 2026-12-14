@@ -24,7 +24,7 @@ class AdminAuth implements FilterInterface
 
         session()->set([
             'admin_name'                  => $admin['name'],
-            'admin_must_change_password'  => (bool) $admin['must_change_password'],
+            'admin_must_change_password'  => AdminUserModel::requiresPasswordChange($admin['must_change_password']),
         ]);
 
         $path = trim($request->getUri()->getPath(), '/');

@@ -90,7 +90,7 @@
                                             <small>Belum diisi</small>
                                         <?php endif; ?>
                                     </td>
-                                    <td><span class="status-pill <?= (bool) $user['must_change_password'] ? 'status-diproses' : 'status-selesai' ?>"><?= (bool) $user['must_change_password'] ? 'Ganti sandi' : 'Aktif' ?></span></td>
+                                    <td><span class="status-pill <?= \App\Models\AdminUserModel::requiresPasswordChange($user['must_change_password']) ? 'status-diproses' : 'status-selesai' ?>"><?= \App\Models\AdminUserModel::requiresPasswordChange($user['must_change_password']) ? 'Ganti sandi' : 'Aktif' ?></span></td>
                                     <td class="user-actions">
                                         <a href="<?= site_url('admin/users?edit=' . $user['id']) ?>">Edit</a>
                                         <?php if ((int) $user['id'] !== $currentId && count($users) > 1): ?>

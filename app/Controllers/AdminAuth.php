@@ -48,7 +48,7 @@ class AdminAuth extends BaseController
         session()->set([
             'admin_id'             => $admin['id'],
             'admin_name'           => $admin['name'],
-            'admin_must_change_password' => (bool) $admin['must_change_password'],
+            'admin_must_change_password' => AdminUserModel::requiresPasswordChange($admin['must_change_password']),
         ]);
 
         return redirect()->to('/admin');
