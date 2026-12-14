@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: teknik-wow
+    name: teknikwow
     runtime: docker
     plan: free
     healthCheckPath: /
@@ -24,7 +24,7 @@ services:
       - key: DB_SSLMODE
         value: require
       - key: APP_BASE_URL
-        value: https://teknik-wow.onrender.com
+        value: https://teknikwow.onrender.com
       - key: ADMIN_INITIAL_EMAIL
         value: teknisinternet@gmail.com
       - key: ADMIN_INITIAL_PASSWORD
