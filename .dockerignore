@@ -1,0 +1,10 @@
+.git
+.env
+teknik.zip
+teknik-database-backup.sql
+teknik-postgres-backup.sql
+vendor
+tests
+writable/cache/*
+writable/logs/*
+writable/session/*
