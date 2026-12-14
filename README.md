@@ -75,6 +75,8 @@ Konfigurasi [Dockerfile](./Dockerfile) dan [render.yaml](./render.yaml) menyiapk
 
 Dump `teknik-database-backup.sql` yang tersedia adalah MySQL, sehingga tidak dapat diimpor langsung ke PostgreSQL/Supabase. Migrasikan skema dan data ke PostgreSQL terlebih dahulu sebelum memakai database tersebut untuk deployment; menjalankan migration aplikasi hanya membuat skema baru dan tidak memindahkan data dari dump. Jika backup berisi akun admin, seeder tidak mengganti password akun yang sudah ada; reset password admin setelah import dan sebelum membuka URL publik.
 
+Jika file `teknik-postgres-backup.sql` hasil konversi tersedia secara lokal, import ke database Supabase baru dengan `psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=on --file teknik-postgres-backup.sql`. Simpan URL database hanya di environment lokal/private; jangan commit file backup maupun connection string. Kredensial database yang sebelumnya tertanam dalam arsip telah dihapus dari Blueprint, tetapi tetap rotasi sebelum deployment dan simpan nilai baru hanya sebagai secret di dashboard.
+
 Isi environment variables yang diminta saat membuat service:
 
 - `DB_HOST`: host pooler Supabase.
